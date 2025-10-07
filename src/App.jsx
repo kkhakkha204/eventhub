@@ -1,0 +1,32 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import Solution from './pages/Solution';
+import Flow from './pages/Flow';
+import Price from './pages/Price';
+import Contact from './pages/Contact';
+import Home from "./pages/Home.jsx";
+
+function App() {
+    return (
+        <Router>
+            <div className="flex flex-col min-h-screen">
+                <Header />
+
+                <main className="flex-grow">
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/giai-phap" element={<Solution />} />
+                        <Route path="/quy-trinh" element={<Flow />} />
+                        <Route path="/bang-gia" element={<Price />} />
+                        <Route path="/lien-he" element={<Contact />} />
+                    </Routes>
+                </main>
+
+                <Footer />
+            </div>
+        </Router>
+    );
+}
+
+export default App;
